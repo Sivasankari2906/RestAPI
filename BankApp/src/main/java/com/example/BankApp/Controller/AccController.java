@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import com.example.BankApp.Entity.AccEntity;
 import com.example.BankApp.Service.AccService;
 @RestController
@@ -20,17 +22,17 @@ public class AccController {
 	}
 	
 	@PostMapping("/Accpost")
-	public AccEntity post(@RequestBody AccEntity obj) {
+	public AccEntity post(@Valid @RequestBody AccEntity obj) {
 		return acc.Accpost(obj);
 	}
 	
 	@DeleteMapping("/Accdelete/{id}")
-	public String delete(@PathVariable int id) {
+	public String delete(@PathVariable long id) {
 		return acc.Accdelete(id);
 	}
 	
 	@PutMapping("/Accput/{id}")
-	public AccEntity update(@PathVariable int id, @RequestBody AccEntity obj) {
+	public AccEntity update(@PathVariable long id, @Valid @RequestBody AccEntity obj) {
 		return acc.Accput(obj, id);
 	}
 }

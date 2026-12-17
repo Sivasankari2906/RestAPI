@@ -5,7 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import com.example.BankApp.Entity.AccEntity;
 @Repository
-public interface AccRepo extends JpaRepository<AccEntity,Integer>{
+public interface AccRepo extends JpaRepository<AccEntity,Long>{
 
 
 }

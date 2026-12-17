@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
 import com.example.BankApp.Entity.LoanEntity;
 import com.example.BankApp.Service.LoanService;
 
@@ -20,17 +22,17 @@ public class LoanController {
 	}
 	
 	@PostMapping("/Loanpost")
-	public LoanEntity post(@RequestBody LoanEntity obj) {
+	public LoanEntity post(@Valid @RequestBody LoanEntity obj) {
 		return ln.Loanpost(obj);
 	}
 	
 	@DeleteMapping("/Loandelete/{id}")
-	public String delete(@PathVariable int id) {
+	public String delete(@PathVariable long id) {
 		return ln.Loandelete(id);
 	}
 	
 	@PutMapping("/Loanupdate/{id}")
-	public LoanEntity update(@PathVariable int id, @RequestBody LoanEntity obj) {
+	public LoanEntity update(@PathVariable long id, @Valid @RequestBody LoanEntity obj) {
 		return ln.Loanput(obj, id);
 	}
 }

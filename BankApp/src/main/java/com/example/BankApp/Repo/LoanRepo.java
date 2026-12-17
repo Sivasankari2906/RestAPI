@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import com.example.BankApp.Entity.LoanEntity;
 
 @Repository
-public interface LoanRepo extends JpaRepository<LoanEntity,Integer>{
+public interface LoanRepo extends JpaRepository<LoanEntity,Long>{
 
 
 }

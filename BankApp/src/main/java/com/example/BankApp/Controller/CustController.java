@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import com.example.BankApp.Entity.CustEntity;
 import com.example.BankApp.Service.CustService;
 @RestController
@@ -23,17 +25,17 @@ public class CustController {
 	}
 	
 	@PostMapping("/Custpost")
-	public CustEntity post(@RequestBody CustEntity obj) {
+	public CustEntity post(@Valid @RequestBody CustEntity obj) {
 		return cust.Custpost(obj);
 	}
 	
 	@DeleteMapping("/Custdelete/{id}")
-	public String delete(@PathVariable int id) {
+	public String delete(@PathVariable long id) {
 		return cust.Custdelete(id);
 	}
 	
 	@PutMapping("/Custupdate/{id}")
-	public CustEntity update(@PathVariable int id, @RequestBody CustEntity obj) {
+	public CustEntity update(@PathVariable long id, @Valid @RequestBody CustEntity obj) {
 		return cust.Custput(obj, id);
 	}
 	//paging
@@ -69,13 +71,13 @@ public class CustController {
 		return cust.notcontain(name);
 	}
 	@GetMapping("/and")
-    public List<CustEntity> and(@RequestParam String name,@RequestParam String pass)
+    public List<CustEntity> and(@RequestParam String name,@RequestParam String email)
     {
-  	  return  cust.and(name, pass);
+  	  return  cust.and(name, email);
     } @GetMapping("/or")
-    public List<CustEntity> or(@RequestParam String name,@RequestParam String pass)
+    public List<CustEntity> or(@RequestParam String name,@RequestParam String email)
     {
-  	  return  cust.or(name,pass);
+  	  return  cust.or(name,email);
     } @GetMapping("/in")
     public List<CustEntity> in(@RequestParam List<String> name)
     {

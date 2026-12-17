@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import com.example.BankApp.Entity.EmpEntity;
 import com.example.BankApp.Service.EmpService;
 @RestController
@@ -23,17 +25,17 @@ public class EmpController {
 	}
 	
 	@PostMapping("/Emppost")
-	public EmpEntity post(@RequestBody EmpEntity obj) {
+	public EmpEntity post(@Valid @RequestBody EmpEntity obj) {
 		return emp.Emppost(obj);
 	}
 	
 	@DeleteMapping("/Empdelete/{id}")
-	public String delete(@PathVariable int id) {
+	public String delete(@PathVariable long id) {
 		return emp.Empdelete(id);
 	}
 	
 	@PutMapping("/Empupdate/{id}")
-	public EmpEntity update(@PathVariable int id, @RequestBody EmpEntity obj) {
+	public EmpEntity update(@PathVariable long id, @Valid @RequestBody EmpEntity obj) {
 		return emp.Empput(obj, id);
 	}
 	@GetMapping("/empstarts")

@@ -27,6 +27,7 @@ export DB_PASSWORD='your-mysql-password'
 ```
 
 Swagger UI: http://localhost:8080/swagger-ui/index.html
+OpenAPI JSON: http://localhost:8080/v3/api-docs (springdoc-openapi 2.8.6; a regression test fails if this endpoint stops returning 200)
 
 ## Test
 
